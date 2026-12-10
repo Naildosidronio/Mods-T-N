@@ -1,0 +1,132 @@
+/* ============================================================
+   MODS-TN — Página de cheats — Interface SaaS profissional
+   Use !important onde o JS injeta estilos após este arquivo.
+   ============================================================ */
+
+:root{
+  --bg:#0a0c11;
+  --surface:#10131b;
+  --surface-2:#151924;
+  --surface-3:#1b2130;
+  --border:#232a3a;
+  --border-strong:#303a50;
+  --text:#e9edf5;
+  --muted:#98a3b8;
+  --dim:#6f7b91;
+  --accent:#4f7cff;
+  --accent-hover:#3b68ef;
+  --accent-soft:#4f7cff1a;
+  --green:#22c55e;
+  --red:#ef4444;
+  --amber:#f59e0b;
+  --radius:12px;
+  --shadow:0 1px 2px #0006,0 8px 24px #0003;
+  --shadow-lg:0 24px 60px #0009;
+  --font:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.site{min-height:100vh;background:radial-gradient(ellipse 60% 40% at 70% -5%,#4f7cff12,transparent),var(--bg)}
+
+/* ---------- Topbar ---------- */
+.topbar{height:64px;display:flex;align-items:center;gap:18px;padding:0 32px;border-bottom:1px solid var(--border);background:#0a0c11e8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+.logo{width:auto;height:30px;object-fit:contain;object-position:left center;border-radius:6px}
+.crumb{font-size:12px;color:var(--dim);font-weight:500}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 14px;border-radius:8px;font-weight:600;font-size:12px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--accent);color:#fff}
+.btn.back{background:var(--surface-2);color:var(--muted)}
+.btn.wa{background:#0ea5a4;border-color:#0ea5a4;color:#04191b}
+.btn.wa:hover{background:#0bb5b3;border-color:#0bb5b3;color:#04191b}
+
+/* ---------- Cabeçalho ---------- */
+.page{max-width:1240px;margin:0 auto;padding:26px 24px 48px}
+.headline{margin-bottom:20px}
+.headline small{display:inline-block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--accent-soft);border:1px solid #4f7cff33;border-radius:999px;padding:5px 12px}
+.headline h1{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:12px}
+.headline h1 b{color:var(--accent)}
+
+/* ---------- Painel do jogo ---------- */
+.detail-shell{border:1px solid var(--border);border-radius:16px;display:grid;grid-template-columns:340px 1fr;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.detail-game{padding:22px;border-right:1px solid var(--border);background:var(--surface-2)}
+.cover{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);background:var(--surface-3)}
+.title{font-size:22px;font-weight:700;line-height:1.2;margin-top:16px;letter-spacing:-.02em}
+.platform{display:inline-block;margin-top:10px;background:var(--accent-soft);border:1px solid #4f7cff44;border-radius:999px;padding:5px 11px;font-size:11px;color:var(--accent);font-weight:600}
+.intro{color:var(--muted);font-size:13px;margin-top:12px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{border:1px solid var(--border);border-radius:6px;padding:6px 9px;font-size:11px;color:var(--muted);background:var(--surface-3)}
+.bottom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.notice{margin-top:12px;color:var(--dim);font-size:11.5px}
+
+/* ---------- Cheats ---------- */
+.detail-cheats{padding:22px;min-width:0}
+.detail-cheats h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0;align-content:start}
+.cheat-grid>div,.cheat-grid>.modItem{margin:0!important;padding:16px!important;border:1px solid var(--border)!important;border-radius:10px!important;background:var(--surface-2)!important;min-width:0!important;position:relative!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+.cheat-grid [style*="font-weight:900"]{font-size:14px!important;color:var(--text)!important;padding-right:0!important;line-height:1.35!important;font-weight:700!important}
+.cheat-grid [style*="font-size:12px"]{font-size:12px!important;line-height:1.55!important;color:var(--muted)!important}
+.cheat-grid .priceRow{position:static!important;min-width:0!important;width:auto!important;margin:0!important}
+.cheat-grid .newPrice,.cheat-grid .js-newPrice{font-size:17px!important;color:var(--text)!important;text-shadow:none!important;font-weight:700!important}
+.cheat-grid .buyButtons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:auto!important;width:100%!important}
+.cheat-grid .buyButtons .btn,.cheat-grid .btn{min-height:38px!important;border-radius:8px!important;font-size:12px!important;font-weight:600!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:8px 10px!important;width:100%!important}
+.cheat-grid .btn.primary{background:var(--accent)!important;color:#fff!important;border:0!important}
+.cheat-grid .btn:not(.primary){background:#0ea5a4!important;color:#04191b!important;border:0!important}
+.ban-warning{grid-column:1/-1!important;border:1px solid #ef444455!important;background:#ef444412!important;color:#fecaca!important;padding:14px!important;border-radius:10px!important}
+.ban-warning b{display:block!important;color:#fca5a5!important;font-size:13px!important;margin-bottom:7px!important}
+.ban-warning p{font-size:12px!important;line-height:1.55!important;color:#fca5a5!important}
+
+/* ---------- Estilos injetados pelo JS (precisam de !important) ---------- */
+#tn-cheat-firebase-status{border:1px solid var(--border)!important;border-radius:10px!important;padding:12px!important;margin:0 0 16px!important;background:var(--surface)!important;color:var(--muted)!important;font-size:13px!important}
+#tn-cheat-firebase-status.tn-error{border-color:#ef444455!important;color:#fca5a5!important}
+#tn-cheat-promo{margin-bottom:16px!important;padding:13px 16px!important;border:1px solid #f59e0b55!important;border-radius:10px!important;color:var(--text)!important;background:#f59e0b12!important;font-weight:600!important;font-size:14px!important}
+#cheatGrid .tn-v15-badges{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-bottom:8px!important}
+#cheatGrid .tn-v15-badges span{padding:4px 8px!important;background:var(--accent)!important;color:#fff!important;border-radius:5px!important;font-size:10px!important;font-weight:700!important}
+#cheatGrid .tn-v15-badges span+span{background:var(--amber)!important;color:#241503!important}
+#cheatGrid .tn-v15-new-cheat{border-color:var(--accent)!important;box-shadow:0 0 0 1px #4f7cff33!important;background:var(--surface-2)!important}
+#cheatGrid .tn-live-offer{display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0!important;border:1px solid var(--border)!important;border-radius:10px!important;background:var(--surface-2)!important;padding:16px!important}
+#cheatGrid .tn-live-title{font-size:14px!important;font-weight:700!important;color:var(--text)!important;padding-right:0!important;overflow-wrap:anywhere!important;max-width:100%!important}
+#cheatGrid .tn-live-desc{font-size:12px!important;line-height:1.55!important;color:var(--muted)!important;white-space:normal!important}
+#cheatGrid .tn-live-price{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:5px 8px!important;margin:4px 0 0!important}
+#cheatGrid .tn-price-old{text-decoration:line-through!important;color:var(--dim)!important;font-size:11px!important}
+#cheatGrid .tn-price-new{color:var(--text)!important;font-size:17px!important;font-weight:700!important}
+#cheatGrid .tn-price-normal{color:var(--text)!important;font-size:16px!important;font-weight:700!important}
+#cheatGrid .tn-percent{color:#fff!important;background:var(--red)!important;padding:3px 6px!important;border-radius:5px!important;font-size:10px!important;font-weight:700!important}
+#cheatGrid .tn-live-buttons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:auto!important}
+#cheatGrid .tn-live-buttons a{flex:none!important;min-width:0!important;padding:10px 8px!important;background:var(--accent)!important;text-decoration:none!important;font-size:12px!important;font-weight:600!important;border-radius:8px!important;text-align:center!important;color:#fff!important}
+#cheatGrid .tn-live-buttons a:last-child{background:#0ea5a4!important;color:#04191b!important}
+#cheatGrid .tn-live-offer>a[style]{color:var(--accent)!important;font-weight:600!important;font-size:12px!important}
+#cheatGrid .tn-legacy-price{position:static!important;display:inline-flex!important;gap:5px!important;flex-wrap:wrap!important;align-items:center!important}
+#cheatGrid .tn-legacy-price .tn-price-old{font-size:11px!important}
+#cheatGrid .tn-legacy-price .tn-price-new{font-size:14px!important}
+#cheatGrid .tn-legacy-price .tn-percent{font-size:10px!important}
+#cheatGrid .tn-legacy-price .tn-price-normal{font-size:14px!important}
+
+/* ---------- Botão flutuante do Discord ---------- */
+.discord-float{position:fixed!important;right:18px!important;bottom:18px!important;z-index:40!important;display:flex!important;align-items:center!important;gap:9px!important;padding:10px 14px!important;border-radius:10px!important;background:#5865f2!important;color:#fff!important;font-weight:600!important;font-size:12px!important;box-shadow:var(--shadow-lg)!important;border:1px solid #ffffff14!important}
+.discord-float .discord-dot{width:26px!important;height:26px!important;border-radius:7px!important;background:#fff!important;color:#5865f2!important;display:grid!important;place-items:center!important;font-size:14px!important}
+.discord-float small{display:block!important;font-size:10px!important;opacity:.8!important}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:980px){
+ .detail-shell{grid-template-columns:1fr}
+ .detail-game{border-right:0;border-bottom:1px solid var(--border)}
+ .crumb{display:none}
+}
+@media(max-width:560px){
+ .topbar{padding:0 14px}
+ .page{padding:18px 14px 36px}
+ .headline h1{font-size:26px}
+ .cover{aspect-ratio:16/9}
+ .cheat-grid{grid-template-columns:1fr!important}
+ .cheat-grid .buyButtons{grid-template-columns:1fr!important}
+ .discord-float span:last-child{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
